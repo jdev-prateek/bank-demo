@@ -1,7 +1,7 @@
 package com.example.bank.processor.postinginstruction;
 
 import com.example.bank.model.postinginstruction.PostingInstructionContext;
-import com.example.bank.pipeline.AbstractProcessor;
+import com.example.bank.workflow.AbstractProcessor;
 
 public abstract class AbstractPostingInstruction extends AbstractProcessor<PostingInstructionContext> {
 	@Override

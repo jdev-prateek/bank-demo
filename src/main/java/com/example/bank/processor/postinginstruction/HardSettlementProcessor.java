@@ -5,7 +5,7 @@ import com.example.bank.stages.hardsettlement.*;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
 
-import static com.example.bank.pipeline.ParallelStage.parallel;
+import static com.example.bank.workflow.ParallelStage.parallel;
 
 @Component
 public class HardSettlementProcessor extends AbstractPostingInstruction {

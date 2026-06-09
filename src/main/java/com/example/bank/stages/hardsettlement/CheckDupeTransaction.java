@@ -1,7 +1,7 @@
 package com.example.bank.stages.hardsettlement;
 
 import com.example.bank.model.postinginstruction.PostingInstructionContext;
-import com.example.bank.pipeline.Stage;
+import com.example.bank.workflow.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
