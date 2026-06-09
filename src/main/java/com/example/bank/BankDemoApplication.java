@@ -1,0 +1,22 @@
+package com.example.bank;
+
+import com.example.bank.processor.postinginstruction.HardSettlementProcessor;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class BankDemoApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(BankDemoApplication.class, args);
+	}
+
+	@Bean
+	public CommandLineRunner commandLineRunner(HardSettlementProcessor hardSettlementProcessor) {
+		return args -> {
+			hardSettlementProcessor.execute();
+		};
+	}
+}

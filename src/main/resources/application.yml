@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: bank-demo
+
+server:
+  port: 8090
