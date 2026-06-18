@@ -1,6 +1,6 @@
 package com.example.bank;
 
-import com.example.bank.processor.postinginstruction.HardSettlementProcessor;
+import com.example.bank.processor.postinginstruction.settlement.HardSettlementProcessor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;

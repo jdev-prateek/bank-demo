@@ -12,24 +12,24 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
-public class ParallelStage<SharedContext> implements Stage<SharedContext> {
+public class ParallelStage implements Stage {
 	private static final Logger log = LoggerFactory.getLogger(ParallelStage.class);
-	private final List<Stage<SharedContext>> stageList;
+	private final List<Stage> stageList;
 	private final Executor executor;
 
-	public ParallelStage(Executor executor, List<Stage<SharedContext>> stageList) {
+	public ParallelStage(Executor executor, List<Stage> stageList) {
 		this.executor = executor;
 		this.stageList = stageList;
 	}
 
 	@Override
-	public void execute(SharedContext sharedContext) {
+	public void execute(ContextMap contextMap) {
 		List<Throwable> errors = Collections.synchronizedList(new ArrayList<>());
 		Map<String, String> copyOfContextMap = MDC.getCopyOfContextMap();
 
 		CompletableFuture.allOf(stageList.stream().map(stage -> {
 			return CompletableFuture.runAsync(() -> {
-				runWithMDC(sharedContext, stage, copyOfContextMap);
+				runWithMDC(contextMap, stage, copyOfContextMap);
 			}, executor).exceptionally((throwable) -> {
 				errors.add(throwable.getCause());
 				return null;
@@ -41,17 +41,17 @@ public class ParallelStage<SharedContext> implements Stage<SharedContext> {
 		}
 	}
 
-	private static <SharedContext> void runWithMDC(SharedContext sharedContext,
-	                                               Stage<SharedContext> stage,
-	                                               Map<String, String> contextMap
+	private static void runWithMDC(ContextMap contextMap,
+	                               Stage stage,
+	                               Map<String, String> mdcContextMap
 	) {
-		if (contextMap != null) {
-			MDC.setContextMap(contextMap);
+		if (mdcContextMap != null) {
+			MDC.setContextMap(mdcContextMap);
 		}
 
 		try {
 			long start = System.currentTimeMillis();
-			stage.execute(sharedContext);
+			stage.execute(contextMap);
 			long end = System.currentTimeMillis();
 			log.info(stage.getClass().getSimpleName() + " took " + (end - start) + " ms");
 		} finally {
@@ -59,8 +59,7 @@ public class ParallelStage<SharedContext> implements Stage<SharedContext> {
 		}
 	}
 
-	@SafeVarargs
-	public static <SharedContext> ParallelStage<SharedContext> parallel(Executor executor, Stage<SharedContext>... stages) {
-		return new ParallelStage<>(executor, List.of(stages));
+	public static ParallelStage parallel(Executor executor, Stage... stages) {
+		return new ParallelStage(executor, List.of(stages));
 	}
 }

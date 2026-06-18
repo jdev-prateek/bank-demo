@@ -1,11 +1,18 @@
 package com.example.bank.workflow;
 
-public interface Stage<SharedContext> {
+public interface Stage {
 	default String getName() {
 		return getClass().getSimpleName();
 	}
 
-	void execute(SharedContext sharedContext);
+	void execute(ContextMap contextMap);
+
+	default void beforeExecute(ContextMap contextMap) {
+	}
+
+	default void afterExecute(ContextMap contextMap) {
+	}
+
+	default void onError(Throwable exception, ContextMap contextMap) {
+	}
 }
-
-
